@@ -9,23 +9,22 @@
  * }
  */
 class Solution {
-    public ListNode mergeTwoLists(ListNode a, ListNode b) {
-        ListNode dummy = new ListNode(0), curr=dummy;
+    public ListNode mergeTwoLists(ListNode list1, ListNode list2) {
+        ListNode dummy = new ListNode(-1);
+        ListNode curr = dummy;
 
-        while(a!=null && b!=null){
-            if(a.val<b.val){
-                curr.next=a;
-                a=a.next;
+        while(list1!=null && list2!=null){
+            if(list1.val <= list2.val){
+                curr.next=list1;
+                list1=list1.next;
             }
-
             else{
-                curr.next=b;
-                b=b.next;
+                curr.next=list2;
+                list2=list2.next;
             }
             curr=curr.next;
         }
-        curr.next=(a!=null)?a:b;
-
+        curr.next = (list1!=null) ? list1 : list2;
         return dummy.next;
     }
 }
